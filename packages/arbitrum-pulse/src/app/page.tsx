@@ -1,84 +1,62 @@
-'use client';
+import Link from "next/link";
 
-import { useEffect, useState } from 'react';
-
-const slogans = [
-  "Turn chats into apps",
-  "Prompt. Ship. Repeat.",
-  "Build anything from a chat",
-  "Ideas → Apps, instantly",
-  "From zero to MVP in minutes",
-  "Your cofounder in the command line",
-  "Draft, iterate, deploy",
-  "Ship faster than you can type",
-  "Design in text, deliver in code",
-  "Dream it. Prompt it. Run it.",
-  "Chat-native app building",
-  "From prompt to product",
-  "One prompt, infinite apps",
-  "Stop scaffolding. Start shipping.",
-  "Prototype at the speed of thought",
-  "Make conversations executable"
-];
-
-export default function Landing() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isVisible, setIsVisible] = useState(true);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIsVisible(false);
-      setTimeout(() => {
-        setCurrentIndex((prev) => (prev + 1) % slogans.length);
-        setIsVisible(true);
-      }, 400);
-    }, 2800);
-
-    return () => clearInterval(interval);
-  }, []);
-
+export default function HomePage() {
   return (
-    <div className="relative h-[100dvh] w-full overflow-hidden bg-black text-white">
-      {/* Enhanced animated aurora background layers */}
-      <div className="absolute inset-0 bg-aurora-layer-1" />
-      <div className="absolute inset-0 bg-aurora-layer-2" />
-      <div className="absolute inset-0 bg-aurora-layer-3" />
-      
-      {/* Floating particles overlay */}
-      <div className="absolute inset-0 bg-particles" />
-      
-      {/* Main content - centered */}
-      <main className="relative z-10 h-full flex flex-col items-center justify-center px-6">
-        <h1 className="text-center text-[clamp(28px,6vw,64px)] font-medium tracking-tight mb-4">
-          Turn Chats into Apps
-        </h1>
-        
-        {/* Rotating slogans */}
-        <div className="mt-4 h-8 md:h-10 overflow-hidden flex items-center justify-center">
-          <span
-            className={`inline-block text-center text-[clamp(18px,3vw,32px)] font-light transition-all duration-[400ms] ease-in-out ${
-              isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2'
-            }`}
-          >
-            {slogans[currentIndex]}
-          </span>
+    <main className="max-w-5xl mx-auto px-4 py-8">
+      <header className="mb-10">
+        <h1 className="text-3xl font-bold">Arbitrum Pulse</h1>
+        <p className="text-gray-600">The heartbeat of the Arbitrum network</p>
+      </header>
+
+      {/* Featured Weekly Recap */}
+      <section className="bg-gray-100 rounded-2xl p-6 mb-10">
+        <h2 className="text-xl font-semibold mb-2">Last Week on Arbitrum</h2>
+        <ul className="list-disc pl-5 text-gray-700 mb-4">
+          <li>#1 chain by volume on WOWMAX</li>
+          <li>$50M+ USDT0 deployed via Morpho & Bitget</li>
+          <li>58M users gained USDT tipping</li>
+        </ul>
+        <Link href="/recap/last-week" className="text-blue-600 font-medium">
+          Read full recap →
+        </Link>
+      </section>
+
+      {/* News Feed */}
+      <section>
+        <h2 className="text-xl font-semibold mb-4">Latest on Arbitrum</h2>
+        <div className="space-y-4">
+          <NewsCard
+            title="Arbitrum Launches Open House 2026"
+            summary="$800K global builder program kicks off in NYC."
+            category="Ecosystem"
+            time="3 hours ago"
+          />
+          <NewsCard
+            title="Robinhood Chain Leverages Arbitrum"
+            summary="Ethereum security meets Arbitrum execution."
+            category="Infrastructure"
+            time="44 minutes ago"
+          />
         </div>
-      </main>
-      
-      {/* Start Prompting arrow pointing left - bottom left */}
-      <div className="absolute left-6 md:left-8 bottom-[5%] z-20 flex items-center gap-3 arrow-point-left">
-        <div className="flex items-center gap-2 text-white/80 font-medium text-sm md:text-base">
-          <svg 
-            className="w-5 h-5 md:w-6 md:h-6 animate-bounce-horizontal" 
-            fill="none" 
-            viewBox="0 0 24 24" 
-            stroke="currentColor"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-          </svg>
-          <span>Start prompting</span>
-        </div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }
+
+function NewsCard({ title, summary, category, time }: {
+  title: string;
+  summary: string;
+  category: string;
+  time: string;
+}) {
+  return (
+    <article className="border rounded-xl p-4">
+      <h3 className="font-semibold text-lg">{title}</h3>
+      <p className="text-gray-700 text-sm mb-2">{summary}</p>
+      <div className="text-xs text-gray-500">
+        {category} · {time}
+      </div>
+    </article>
+  );
+}
+
